@@ -10,7 +10,10 @@ internal fun Project.configureSigning() {
     val publishing = extensions.getByType<PublishingExtension>()
 
     extensions.getByType<SigningExtension>().run {
-        useGpgCmd()
-        sign(publishing.publications["release"])
+        val key = System.getenv("SIGNING_KEY")
+        if (!key.isNullOrBlank()) {
+            useInMemoryPgpKeys(key, System.getenv("SIGNING_PASSWORD"))
+            sign(publishing.publications["release"])
+        }
     }
 }
