@@ -1,4 +1,4 @@
 jdk:
   - openjdk17
 install:
-  - ./gradlew clean publishToMavenLocal -Pgroup=com.github.noelrubio143 -Pversion=$VERSION -x test -x lint -x signReleasePublication --console=plain
+  - ./gradlew clean publishToMavenLocal -Pgroup=com.github.noelrubio143 -Pversion=$VERSION -x test -x lint --console=plain
